@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magnetic Phone Holder 360° - FashionStore.id</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#10B981',
+                        accent: '#EF4444',
+                        dark: '#1F2937'
+                    },
+                    fontFamily: {
+                        poppins: ['Poppins', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #3B82F6 0%, #10B981 100%);
+        }
+        
+        .feature-card {
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .testimonial-card {
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .testimonial-card:hover {
+            transform: scale(1.02);
+        }
+        
+        .gallery-item {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+        
+        .urgency-banner {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(239, 68, 68, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+        
+        .new-order-popup {
+            animation: slideUp 0.5s forwards, fadeOut 0.5s 2.5s forwards;
+        }
+        
+        @keyframes slideUp {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+        
+        @keyframes fadeOut {
+            from { opacity: 1; }
+            to { opacity: 0; visibility: hidden; }
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            overflow: auto;
+        }
+        
+        .modal-content {
+            margin: auto;
+            display: block;
+            max-width: 90%;
+            max-height: 90%;
+            animation: zoom 0.3s;
+        }
+        
+        @keyframes zoom {
+            from {transform: scale(0.1);}
+            to {transform: scale(1);}
+        }
+        
+        .close {
+            position: absolute;
+            top: 20px;
+            right: 35px;
+            color: #fff;
+            font-size: 40px;
+            font-weight: bold;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+        
+        .close:hover {
+            color: #bbb;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center">
+                <img src="https://scontent.fsub8-2.fna.fbcdn.net/v/t39.30808-6/340280384_202238192515306_1857026655624969742_n.jpg?stp=dst-jpg_tt6&cstp=mx626x626&ctp=s626x626&_nc_cat=101&cb=99be929b-878c9f95&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=KO9AHDXzAb4Q7kNvwHTcd-0&_nc_oc=AdkWvQ_zR1Yf_nxyMU_SuBL5dYMQujp2-Yw_gSQM8XxkkAXD4B0YCn1ydx7tO3QIxpk&_nc_zt=23&_nc_ht=scontent.fsub8-2.fna&_nc_gid=z-0V5WJ__38K1bYtj7mxag&oh=00_AfWvVuNewngzpgBciNMgPsNhVVX6CMzbwvTa5tvGf5aIlQ&oe=6896EA5E" 
+                     alt="FashionStore.id Logo" class="h-12 w-12 rounded-full object-cover">
+                <div class="ml-3">
+                    <h1 class="text-xl font-bold text-gray-800">FashionStore.id</h1>
+                    <div class="flex items-center text-xs text-green-500">
+                        <i class="fas fa-check-circle mr-1"></i>
+                        <span>Terverifikasi</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hidden md:flex space-x-6">
+                <a href="#fitur" class="text-gray-600 hover:text-primary font-medium">Fitur</a>
+                <a href="#testimoni" class="text-gray-600 hover:text-primary font-medium">Testimoni</a>
+                <a href="#gallery" class="text-gray-600 hover:text-primary font-medium">Galeri</a>
+                <a href="#promo" class="text-gray-600 hover:text-primary font-medium">Promo</a>
+            </div>
+            
+            <div class="flex items-center">
+                <div class="mr-4 flex items-center bg-blue-50 px-3 py-1 rounded-full">
+                    <i class="fas fa-eye text-blue-500 mr-2"></i>
+                    <span class="text-sm font-medium text-gray-700">Dilihat: <span id="viewer-count">258</span></span>
+                </div>
+                <button class="hidden md:block bg-primary hover:bg-blue-700 text-white font-bold py-2 px-6 rounded-full transition duration-300">
+                    Beli Sekarang
+                </button>
+                <button class="md:hidden text-gray-600">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-gradient text-white">
+        <div class="container mx-auto px-4 py-16 md:py-24">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0">
+                    <h1 class="text-4xl md:text-5xl font-bold mb-4">Magnetic Phone Holder 360°</h1>
+                    <p class="text-xl mb-6">Solusi Cerdas untuk Mengemudi Aman dan Nyaman</p>
+                    <div class="flex items-center mb-6">
+                        <div class="bg-yellow-500 text-gray-900 px-3 py-1 rounded-full text-sm font-bold mr-3">
+                            BESTSELLER
+                        </div>
+                        <div class="flex text-yellow-400">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <span class="text-white ml-2">4.8 (1.236 ulasan)</span>
+                        </div>
+                    </div>
+                    <ul class="mb-8 space-y-2">
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-green-300 mr-2"></i>
+                            <span>360° Rotasi Bebas</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-green-300 mr-2"></i>
+                            <span>Magnet Kuat & Stabil</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-green-300 mr-2"></i>
+                            <span>Kompatibel Semua Smartphone</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-green-300 mr-2"></i>
+                            <span>Pemasangan Mudah & Cepat</span>
+                        </li>
+                    </ul>
+                    <div class="flex items-center mb-6">
+                        <span class="text-3xl font-bold">Rp 149.000</span>
+                        <span class="ml-4 text-xl line-through text-gray-300">Rp 223.500</span>
+                        <span class="ml-4 bg-red-500 text-white px-3 py-1 rounded-full">Diskon 33%</span>
+                    </div>
+                    <button class="bg-white text-primary font-bold py-3 px-8 rounded-full text-lg hover:bg-gray-100 transition duration-300 shadow-lg">
+                        BELI SEKARANG <i class="fas fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+                <div class="md:w-1/2 flex justify-center">
+                    <img src="https://cdn.webfastcdn.com/image/1d40cbb32ad99ff4b6f128a633b3817dc8886bfa-600.jpeg" 
+                         alt="Magnetic Phone Holder 360°" class="w-full max-w-md rounded-xl shadow-2xl transform hover:scale-105 transition duration-500">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Solution Section -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">Masalah yang Sering Dihadapi Pengemudi</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Penggunaan smartphone saat mengemudi seringkali berbahaya dan mengganggu konsentrasi</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <div class="bg-white p-8 rounded-2xl shadow-lg">
+                    <div class="text-red-500 text-5xl mb-4">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3">Masalah</h3>
+                    <ul class="space-y-3 text-gray-600">
+                        <li class="flex items-start">
+                            <i class="fas fa-times text-red-500 mt-1 mr-3"></i>
+                            <span>Smartphone mudah terjatuh saat diletakkan di dashboard</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-times text-red-500 mt-1 mr-3"></i>
+                            <span>Sulit melihat layar karena posisi smartphone tidak pas</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-times text-red-500 mt-1 mr-3"></i>
+                            <span>Mengganggu konsentrasi saat mencari smartphone yang jatuh</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-times text-red-500 mt-1 mr-3"></i>
+                            <span>Rentan terkena tilang karena menggunakan HP saat mengemudi</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="bg-white p-8 rounded-2xl shadow-lg">
+                    <div class="text-green-500 text-5xl mb-4">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3">Solusi</h3>
+                    <ul class="space-y-3 text-gray-600">
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                            <span>Magnetic Holder dengan cengkeraman kuat dan stabil</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                            <span>Rotasi 360° memudahkan penyesuaian posisi layar</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                            <span>Pemasangan hanya 10 detik tanpa alat tambahan</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                            <span>Desain minimalis dan premium untuk interior mobil</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="fitur" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">Fitur Unggulan Magnetic Holder 360°</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Dirancang khusus untuk memenuhi kebutuhan pengemudi modern</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="feature-card bg-gray-50 p-6 rounded-xl">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-magnet text-blue-500 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Magnet Super Kuat</h3>
+                    <p class="text-gray-600">Magnet neodymium berkekuatan tinggi yang mampu menahan smartphone bahkan di jalan bergelombang.</p>
+                </div>
+                
+                <div class="feature-card bg-gray-50 p-6 rounded-xl">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-sync-alt text-green-500 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Rotasi 360°</h3>
+                    <p class="text-gray-600">Putar smartphone ke posisi landscape atau portrait sesuai kebutuhan tanpa melepas holder.</p>
+                </div>
+                
+                <div class="feature-card bg-gray-50 p-6 rounded-xl">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-mobile-alt text-purple-500 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Universal Compatibility</h3>
+                    <p class="text-gray-600">Kompatibel dengan semua jenis smartphone (iPhone, Samsung, Xiaomi, dll) dan semua ukuran.</p>
+                </div>
+                
+                <div class="feature-card bg-gray-50 p-6 rounded-xl">
+                    <div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-wind text-yellow-500 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Ventilasi AC-Friendly</h3>
+                    <p class="text-gray-600">Desain ringkas tidak menghalangi aliran udara AC sehingga kabin tetap sejuk.</p>
+                </div>
+                
+                <div class="feature-card bg-gray-50 p-6 rounded-xl">
+                    <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-bolt text-red-500 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Pemasangan Instan</h3>
+                    <p class="text-gray-600">Pasang dan lepas dalam hitungan detik tanpa merusak dashboard atau ventilasi AC mobil.</p>
+                </div>
+                
+                <div class="feature-card bg-gray-50 p-6 rounded-xl">
+                    <div class="w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-shield-alt text-indigo-500 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Keamanan Premium</h3>
+                    <p class="text-gray-600">Material ABS anti-retak dan anti-gores yang tahan lama serta aman untuk interior mobil.</p>
+                </div>
+            </div>
+            
+            <div class="mt-12 flex justify-center">
+                <div class="w-full max-w-4xl rounded-2xl overflow-hidden shadow-xl">
+                    <img src="https://cdn.fastcdnshop.com/image/039c885e11b1ba5036385b080c7dd00a8ad7867e.gif" 
+                         alt="Magnetic Holder in Action" class="w-full h-auto">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimoni" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">Apa Kata Pengguna?</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Testimoni asli dari pelanggan yang sudah menggunakan produk kami</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="testimonial-card bg-white p-6 rounded-xl">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold text-xl">R</div>
+                        <div class="ml-3">
+                            <h4 class="font-bold text-gray-800">Rudi - Sales Executive</h4>
+                            <div class="flex text-yellow-400 text-sm">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"Saya sering keliling kota meeting klien. Holder ini sangat stabil, HP tidak pernah jatuh meski di jalan berlubang. Posisi layar bisa diatur sesuai kebutuhan. Sangat direkomendasikan!"</p>
+                </div>
+                
+                <div class="testimonial-card bg-white p-6 rounded-xl">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center text-white font-bold text-xl">S</div>
+                        <div class="ml-3">
+                            <h4 class="font-bold text-gray-800">Sinta - Ibu Rumah Tangga</h4>
+                            <div class="flex text-yellow-400 text-sm">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"Sebagai ibu yang sering antar jemput anak, holder ini sangat membantu. Saya bisa lihat petunjuk maps dengan jelas tanpa takut HP jatuh. Pemasangannya juga mudah banget."</p>
+                </div>
+                
+                <div class="testimonial-card bg-white p-6 rounded-xl">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-purple-500 rounded-full flex items-center justify-center text-white font-bold text-xl">A</div>
+                        <div class="ml-3">
+                            <h4 class="font-bold text-gray-800">Andi - Pengusaha</h4>
+                            <div class="flex text-yellow-400 text-sm">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"Saya sudah coba beberapa holder sebelumnya, tapi ini yang paling bagus. Magnetnya kuat, desain premium, dan tidak menghalangi AC. Worth every penny!"</p>
+                </div>
+                
+                <div class="testimonial-card bg-white p-6 rounded-xl">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-red-500 rounded-full flex items-center justify-center text-white font-bold text-xl">D</div>
+                        <div class="ml-3">
+                            <h4 class="font-bold text-gray-800">Dewi - Dokter</h4>
+                            <div class="flex text-yellow-400 text-sm">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"Karena pekerjaan, saya sering dipanggil mendadak. Dengan holder ini, saya bisa lihat notifikasi dan petunjuk jalan dengan aman tanpa mengganggu konsentrasi menyetir."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">Galeri Produk</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Lihat lebih detail kualitas dan fitur produk kami</p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                <div class="gallery-item rounded-xl overflow-hidden shadow-md" onclick="openModal('https://cdn.webfastcdn.com/image/1d40cbb32ad99ff4b6f128a633b3817dc8886bfa-600.jpeg')">
+                    <img src="https://cdn.webfastcdn.com/image/1d40cbb32ad99ff4b6f128a633b3817dc8886bfa-600.jpeg" 
+                         alt="Magnetic Holder Hitam" class="w-full h-64 object-cover">
+                </div>
+                
+                <div class="gallery-item rounded-xl overflow-hidden shadow-md" onclick="openModal('https://cdn.webfastcdn.com/image/049b9384104a47bc7502ec13ebe529da5bfc5564-500.jpeg')">
+                    <img src="https://cdn.webfastcdn.com/image/049b9384104a47bc7502ec13ebe529da5bfc5564-500.jpeg" 
+                         alt="Magnetic Holder dalam Mobil" class="w-full h-64 object-cover">
+                </div>
+                
+                <div class="gallery-item rounded-xl overflow-hidden shadow-md" onclick="openModal('https://cdn.webfastcdn.com/image/c43be242d59518d03ab2eb9b109dcf7c40c65259-500.jpeg')">
+                    <img src="https://cdn.webfastcdn.com/image/c43be242d59518d03ab2eb9b109dcf7c40c65259-500.jpeg" 
+                         alt="Magnetic Holder Rotasi" class="w-full h-64 object-cover">
+                </div>
+                
+                <div class="gallery-item rounded-xl overflow-hidden shadow-md" onclick="openModal('https://cdn.webfastcdn.com/image/8bfc16a1eeb1a2025550788ed354702277580a16-500.jpeg')">
+                    <img src="https://cdn.webfastcdn.com/image/8bfc16a1eeb1a2025550788ed354702277580a16-500.jpeg" 
+                         alt="Magnetic Holder Pemasangan" class="w-full h-64 object-cover">
+                </div>
+                
+                <div class="gallery-item rounded-xl overflow-hidden shadow-md" onclick="openModal('https://cdn.webfastcdn.com/image/98640709a39b323b3cd7b0f747095b540bf22140-500.jpeg')">
+                    <img src="https://cdn.webfastcdn.com/image/98640709a39b323b3cd7b0f747095b540bf22140-500.jpeg" 
+                         alt="Magnetic Holder Landscape" class="w-full h-64 object-cover">
+                </div>
+                
+                <div class="gallery-item rounded-xl overflow-hidden shadow-md" onclick="openModal('https://cdn.webfastcdn.com/image/1fb2f99295a5f3d2489a3adad3c4a4a0eb940cab-500.jpeg')">
+                    <img src="https://cdn.webfastcdn.com/image/1fb2f99295a5f3d2489a3adad3c4a4a0eb940cab-500.jpeg" 
+                         alt="Magnetic Holder Close Up" class="w-full h-64 object-cover">
+                </div>
+                
+                <div class="gallery-item rounded-xl overflow-hidden shadow-md" onclick="openModal('https://cdn.fastcdnshop.com/image/0cc99f7baa4adc65aa63c60c048f456ae92937b2.jpeg')">
+                    <img src="https://cdn.fastcdnshop.com/image/0cc99f7baa4adc65aa63c60c048f456ae92937b2.jpeg" 
+                         alt="Magnetic Holder Packaging" class="w-full h-64 object-cover">
+                </div>
+                
+                <div class="gallery-item rounded-xl overflow-hidden shadow-md" onclick="openModal('https://cdn.fastcdnshop.com/image/09d388d1a57665011645a82a3a48e7a0919c1d3a.jpeg')">
+                    <img src="https://cdn.fastcdnshop.com/image/09d388d1a57665011645a82a3a48e7a0919c1d3a.jpeg" 
+                         alt="Magnetic Holder Set" class="w-full h-64 object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Urgency Section -->
+    <section id="promo" class="py-16 bg-primary text-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-3xl md:text-4xl font-bold mb-6">PROMO SPESIAL HARI INI!</h2>
+                
+                <div class="urgency-banner bg-white text-gray-800 rounded-2xl p-6 mb-8">
+                    <div class="flex flex-col md:flex-row items-center justify-center">
+                        <div class="mb-4 md:mb-0 md:mr-6">
+                            <span class="text-2xl line-through">Rp 223.500</span>
+                            <span class="text-4xl font-bold text-red-600 ml-2">Rp 149.000</span>
+                        </div>
+                        <div class="bg-red-100 text-red-700 px-4 py-2 rounded-full font-bold">
+                            <i class="fas fa-gift mr-2"></i>GRATIS ONGKIR KHUSUS HARI INI
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mb-8">
+                    <div class="flex justify-center items-center mb-4">
+                        <i class="fas fa-fire text-yellow-300 text-2xl mr-2"></i>
+                        <h3 class="text-xl font-bold">PROMO BERAKHIR DALAM:</h3>
+                    </div>
+                    <div id="countdown" class="flex justify-center space-x-4 mb-6">
+                        <div class="bg-white text-primary rounded-lg p-3 w-20 text-center">
+                            <div id="hours" class="text-3xl font-bold">00</div>
+                            <div class="text-sm">Jam</div>
+                        </div>
+                        <div class="text-3xl font-bold pt-3">:</div>
+                        <div class="bg-white text-primary rounded-lg p-3 w-20 text-center">
+                            <div id="minutes" class="text-3xl font-bold">00</div>
+                            <div class="text-sm">Menit</div>
+                        </div>
+                        <div class="text-3xl font-bold pt-3">:</div>
+                        <div class="bg-white text-primary rounded-lg p-3 w-20 text-center">
+                            <div id="seconds" class="text-3xl font-bold">00</div>
+                            <div class="text-sm">Detik</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex flex-col md:flex-row items-center justify-center mb-8">
+                    <div class="flex items-center mb-4 md:mb-0 md:mr-10">
+                        <i class="fas fa-users text-xl mr-2"></i>
+                        <span>Sedang dilihat: <span id="viewers-now" class="font-bold">142</span> orang</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-box text-xl mr-2"></i>
+                        <span>Stok tersisa: <span id="stock-left" class="font-bold">37</span> pcs</span>
+                    </div>
+                </div>
+                
+                <div class="bg-white text-gray-800 rounded-2xl p-6 mb-8">
+                    <h3 class="text-xl font-bold mb-4">Mengapa Beli Sekarang?</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-left">
+                        <div class="flex items-start">
+                            <i class="fas fa-shipping-fast text-green-500 text-xl mt-1 mr-3"></i>
+                            <div>
+                                <h4 class="font-bold">Gratis Ongkir</h4>
+                                <p class="text-sm">Khusus pembayaran transfer hari ini</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-shield-alt text-blue-500 text-xl mt-1 mr-3"></i>
+                            <div>
+                                <h4 class="font-bold">Garansi 1 Tahun</h4>
+                                <p class="text-sm">Garansi penggantian jika ada kerusakan</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-undo text-purple-500 text-xl mt-1 mr-3"></i>
+                            <div>
+                                <h4 class="font-bold">30 Hari Pengembalian</h4>
+                                <p class="text-sm">Tidak puas? Uang kembali 100%</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-credit-card text-red-500 text-xl mt-1 mr-3"></i>
+                            <div>
+                                <h4 class="font-bold">Pembayaran Aman</h4>
+                                <p class="text-sm">Transfer Bank & E-Wallet Terpercaya</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <a href="#order-form" class="inline-block bg-red-600 hover:bg-red-700 text-white font-bold py-4 px-12 rounded-full text-xl transition duration-300 shadow-lg">
+                    BELI SEKARANG <i class="fas fa-shopping-cart ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Form Section -->
+    <section id="order-form" class="py-16 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden">
+                <div class="md:flex">
+                    <div class="md:w-2/5 bg-blue-600 text-white p-8 flex flex-col justify-center">
+                        <h2 class="text-2xl font-bold mb-4">Magnetic Phone Holder 360°</h2>
+                        <div class="mb-4">
+                            <span class="text-2xl line-through opacity-75">Rp 223.500</span>
+                            <span class="text-3xl font-bold block">Rp 149.000</span>
+                        </div>
+                        <ul class="space-y-2 mb-6">
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle mr-2"></i>
+                                <span>Gratis Ongkir</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle mr-2"></i>
+                                <span>Garansi 1 Tahun</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle mr-2"></i>
+                                <span>Bonus Screen Protector</span>
+                            </li>
+                        </ul>
+                        <div class="flex items-center">
+                            <i class="fas fa-box text-xl mr-2"></i>
+                            <span>Stok tersisa: <span id="form-stock" class="font-bold">37</span> pcs</span>
+                        </div>
+                    </div>
+                    <div class="md:w-3/5 p-8">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-6">Isi Form Pemesanan</h3>
+                        <div class="ooef">
+                            <form class="orderonline-embed-form" data-username="elsa" data-product-slug="magnetic-phone-holder-360" data-product-id="689121b95feeac800e05d208" id="oo-embed-form-magnetic-phone-holder-360-5929" data-origin="orderonline">
+                                <div class="ooef-loader"><style>.ooef-loader{visibility: hidden;opacity: 0;position: absolute;left: 0;right: 0;top: 0;bottom: 0;display: flex;justify-content: center;align-items: center;flex-direction: column;animation: ooLoadingIn 10s ease;-webkit-animation: ooLoadingIn 10s ease;animation-fill-mode: forwards;overflow: hidden}@keyframes ooLoadingIn{0%{visibility: hidden;opacity: 0}20%{visibility: visible;opacity: 0}100%{visibility: visible;opacity: 1}}@-webkit-keyframes ooLoadingIn{0%{visibility: hidden;opacity: 0}20%{visibility: visible;opacity: 0}100%{visibility: visible;opacity: 1}}.ooef-loader>div,.ooef-loader>div:after{border-radius: 50%;width: 2.5rem;height: 2.5rem}.ooef-loader>div{font-size: 10px;position: relative;text-indent: -9999em;border: .25rem solid #f5f5f5;border-left: .25rem solid #55c4cf;-webkit-transform: translateZ(0);-ms-transform: translateZ(0);transform: translateZ(0);-webkit-animation: ooLoading 1.1s infinite linear;animation: ooLoading 1.1s infinite linear}.ooef-loader.error>div{border-left: .25rem solid #ff4500;animation-duration: 5s}@-webkit-keyframes ooLoading{0%{-webkit-transform: rotate(0);transform: rotate(0)}100%{-webkit-transform: rotate(360deg);transform: rotate(360deg)}}@keyframes ooLoading{0%{-webkit-transform: rotate(0);transform: rotate(0)}100%{-webkit-transform: rotate(360deg);transform: rotate(360deg)}}</style><div aria-live="polite" role="status"><div>Loading...</div></div></div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <div class="flex items-center">
+                        <img src="https://scontent.fsub8-2.fna.fbcdn.net/v/t39.30808-6/340280384_202238192515306_1857026655624969742_n.jpg?stp=dst-jpg_tt6&cstp=mx626x626&ctp=s626x626&_nc_cat=101&cb=99be929b-878c9f95&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=KO9AHDXzAb4Q7kNvwHTcd-0&_nc_oc=AdkWvQ_zR1Yf_nxyMU_SuBL5dYMQujp2-Yw_gSQM8XxkkAXD4B0YCn1ydx7tO3QIxpk&_nc_zt=23&_nc_ht=scontent.fsub8-2.fna&_nc_gid=z-0V5WJ__38K1bYtj7mxag&oh=00_AfWvVuNewngzpgBciNMgPsNhVVX6CMzbwvTa5tvGf5aIlQ&oe=6896EA5E" 
+                             alt="FashionStore.id Logo" class="h-16 w-16 rounded-full object-cover">
+                        <div class="ml-4">
+                            <h2 class="text-xl font-bold">FashionStore.id</h2>
+                            <p class="text-gray-400">Solusi Terbaik untuk Aksesoris Mobil</p>
+                        </div>
+                    </div>
+                </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2023 FashionStore.id. Hak Cipta Dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating CTA -->
+    <div class="fixed bottom-0 left-0 right-0 bg-white shadow-lg py-3 px-4 flex justify-between items-center md:hidden z-50">
+        <div>
+            <p class="text-gray-800 font-bold">Rp 149.000</p>
+            <p class="text-sm text-gray-500 line-through">Rp 223.500</p>
+        </div>
+        <a href="#order-form" class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-6 rounded-full transition duration-300">
+            Beli Sekarang
+        </a>
+    </div>
+
+    <!-- New Order Popup -->
+    <div id="new-order-popup" class="new-order-popup fixed bottom-4 left-4 right-4 md:left-auto md:right-4 md:max-w-sm bg-white rounded-xl shadow-lg p-4 z-50 hidden">
+        <div class="flex justify-between items-start">
+            <div class="flex">
+                <div class="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center text-white font-bold text-lg" id="avatar-initial">B</div>
+                <div class="ml-3">
+                    <p class="font-bold text-gray-800" id="customer-name">Budi</p>
+                    <p class="text-sm text-gray-600" id="customer-location">Baru saja membeli dari <span id="customer-region">Jakarta</span></p>
+                </div>
+            </div>
+            <button onclick="closePopup()" class="text-gray-400 hover:text-gray-600">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Image Modal -->
+    <div id="image-modal" class="modal">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <img class="modal-content" id="modal-image">
+    </div>
+
+    <script>
+        // Countdown Timer
+        function startCountdown() {
+            let countDownDate = new Date();
+            countDownDate.setHours(countDownDate.getHours() + 24);
+            
+            const x = setInterval(function() {
+                const now = new Date().getTime();
+                const distance = countDownDate - now;
+                
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+                
+                document.getElementById("hours").innerHTML = hours.toString().padStart(2, '0');
+                document.getElementById("minutes").innerHTML = minutes.toString().padStart(2, '0');
+                document.getElementById("seconds").innerHTML = seconds.toString().padStart(2, '0');
+                
+                if (distance < 0) {
+                    clearInterval(x);
+                    document.getElementById("countdown").innerHTML = "<div class='text-xl font-bold'>PROMO TELAH BERAKHIR!</div>";
+                }
+            }, 1000);
+        }
+        
+        // Dynamic Counters
+        function updateCounters() {
+            // Update viewers count
+            const viewers = document.getElementById('viewer-count');
+            const viewersNow = document.getElementById('viewers-now');
+            let currentViewers = parseInt(viewers.textContent);
+            let newViewers = currentViewers + Math.floor(Math.random() * 10) + 1;
+            viewers.textContent = newViewers;
+            viewersNow.textContent = newViewers;
+            
+            // Update stock (decrease slowly)
+            const stockLeft = document.getElementById('stock-left');
+            const formStock = document.getElementById('form-stock');
+            let currentStock = parseInt(stockLeft.textContent);
+            if (currentStock > 0 && Math.random() > 0.7) {
+                currentStock--;
+                stockLeft.textContent = currentStock;
+                formStock.textContent = currentStock;
+            }
+        }
+        
+        // Fake New Order Popup
+        function showNewOrder() {
+            const popup = document.getElementById('new-order-popup');
+            const regions = ['Jakarta', 'Bandung', 'Surabaya', 'Medan', 'Makassar', 'Semarang', 'Bali', 'Yogyakarta'];
+            const names = ['Budi', 'Siti', 'Agus', 'Dewi', 'Rudi', 'Ani', 'Eko', 'Linda', 'Hendra', 'Rina'];
+            
+            const randomName = names[Math.floor(Math.random() * names.length)];
+            const randomRegion = regions[Math.floor(Math.random() * regions.length)];
+            
+            document.getElementById('avatar-initial').textContent = randomName.charAt(0);
+            document.getElementById('customer-name').textContent = randomName;
+            document.getElementById('customer-region').textContent = randomRegion;
+            
+            popup.classList.remove('hidden');
+            
+            setTimeout(() => {
+                popup.classList.add('hidden');
+            }, 3000);
+        }
+        
+        function closePopup() {
+            document.getElementById('new-order-popup').classList.add('hidden');
+        }
+        
+        // Gallery Modal
+        function openModal(src) {
+            const modal = document.getElementById('image-modal');
+            const modalImg = document.getElementById('modal-image');
+            modal.style.display = 'block';
+            modalImg.src = src;
+        }
+        
+        function closeModal() {
+            document.getElementById('image-modal').style.display = 'none';
+        }
+        
+        // Initialize everything
+        document.addEventListener('DOMContentLoaded', function() {
+            startCountdown();
+            setInterval(updateCounters, 10000);
+            setInterval(showNewOrder, 5000);
+            
+            // Close modal if clicked outside image
+            window.onclick = function(event) {
+                const modal = document.getElementById('image-modal');
+                if (event.target == modal) {
+                    closeModal();
+                }
+            }
+        });
+        
+        // OrderOnline Embed Script
+        if (typeof xLogError != 'function') {
+            var xLogError = function (error) {
+                var req = new XMLHttpRequest();
+                var payload = JSON.stringify({ url: document.location.href, line: error.line, stack: error.stack });
+                var params = 'message=' + encodeURIComponent(error.name) + '&payload=' + encodeURIComponent(payload) + '&type=embed&level=error';
+                req.open('POST', 'https://api.orderonline.id/log', true);
+                req.setRequestHeader('Content-type', 'application/x-www-form-urlencoded');
+                req.send(params);
+            };
+        }
+        try {
+            if (typeof xEmbedScript != 'function') {
+                var xEmbedScript = function () {
+                    !function(w, d, e, v, id, t, s) {
+                        if (d.getElementById(id)) return;
+                        t = d.createElement(e);t.async = !0;t.src = v;t.id = id;
+                        s = d.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
+                    }(window, document, 'script', 'https://cdn.orderonline.id/js/embed-v2-slim.min.js?v=8.0.4', 'oo-embed-js');
+                };
+            }
+            if (typeof xEmbedInit != 'function') {
+                var xEmbedInit = function (w, n) {
+                    if (w.ooe) return;
+                    n = w.ooe = function() {
+                        n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+                    };
+                    if (!w._ooe) w._ooe = n;
+                    n.push = n;n.loaded = !0;n.version = '8.0.4';n.queue = [];
+                };
+            }
+            xEmbedInit(window);
+            ooe('setup', 'redirect', 'https://elsa.orderonline.id');
+            ooe('init', '5f1a584d68e4c05c6f66c677', '689121b95feeac800e05d208', '689121b95feeac800e05d209', 'oo-embed-form-magnetic-phone-holder-360-5929', {"mode":"page","action":"Klik untuk pemesanan","title":"Form Pemesanan","triggerPixel":true,"triggerGtm":false});
+            if (!window.jQuery) {
+                !function(w, d, e, v, id, t, s) {
+                    if (d.getElementById(id)) return;
+                    t = d.createElement(e);t.async = !0;t.src = v;t.id = id;
+                    t.addEventListener('load', xEmbedScript);
+                    s = d.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
+                }(window, document, 'script', 'https://cdn.orderonline.id/js/vendor/jquery.min.js', 'oo-embed-jquery');
+            } else {
+                xEmbedScript();
+            }
+        } catch (e) {
+            xLogError(e);
+            throw e;
+        }
+    </script>
+</body>
+</html>
